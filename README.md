@@ -39,6 +39,7 @@ For a detailed introduction, full list of features and architecture overview ple
     - [From Sources](#from-sources)
     - [Packaged Distributions](#packaged-distributions)
     - [Docker Container](#docker-container)
+    - [Rodando com Docker](#rodando-com-docker)
     - [Vagrant](#vagrant)
 - [Demo](#demo)
 - [Documentation](#documentation)
@@ -102,6 +103,22 @@ For a detailed introduction, full list of features and architecture overview ple
 3. Run `docker run --rm -p 127.0.0.1:3000:3000 bkimminich/juice-shop`
 4. Browse to <http://localhost:3000> (on macOS and Windows browse to
    <http://192.168.99.100:3000> if you are using docker-machine instead of the native docker installation)
+
+### Rodando com Docker
+
+Instead of pulling the prebuilt image from Docker Hub (the "Docker Container" section above), you can build an image
+from the `Dockerfile` in this repository.
+
+1. Install [Docker](https://www.docker.com)
+2. Run `git clone https://github.com/luanlouzada/juice-shop.git` (or skip this step if you already have a checkout) and
+   go into the cloned folder with `cd juice-shop`
+3. Run `docker build -t juice-shop .` from the repository root (the build context). The first build takes several
+   minutes, as it installs the dependencies and generates an SBOM
+4. Run `docker run --rm -p 3000:3000 juice-shop`
+5. Browse to <http://localhost:3000>
+
+> Juice Shop is intentionally vulnerable: if you prefer not to expose the port on all host interfaces, bind it to
+> loopback with `-p 127.0.0.1:3000:3000` instead, as in the "Docker Container" section.
 
 ### Vagrant
 
